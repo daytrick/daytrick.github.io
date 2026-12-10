@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>One-Stop Cipher Shop</title>
+    <link rel="stylesheet" href="../../style.css">
+    <!-- Favicons generated using: https://realfavicongenerator.net/ -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../icons/favicon-16x16.png">
+    <link rel="manifest" href="../icons/site.webmanifest">
+    <link rel="mask-icon" href="icons/safari-pinned-tab.svg" color="#57ad98">
+    <meta name="msapplication-TileColor" content="#00aba9">
+    <meta name="theme-color" content="#ff0000">
+    <!-- For diff phone/computer displays, from: https://stackoverflow.com/a/41535518 -->
+    <meta content="width=device-width" name="viewport"/>
+
+    <!-- OpenGraph -->
+    <!-- https://developers.facebook.com/docs/sharing/webmasters/ -->
+    <meta property="og:url"                content="https://daytrick.github.io/codes/vigenere" />
+    <meta property="og:type"               content="website" />
+    <meta property="og:title"              content="One-Stop Cipher Shop" />
+    <meta property="og:description"        content="A collection of cipher implementations." />
+    <meta property="og:image"              content="https://daytrick.github.io/codes/vigenere/preview.jpg" />
+    <!-- note to self: relative locations don't work -->
+
+</head>
+<body onload=onload()>
+    <div class="topnav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/find_me_elsewhere">Find Me Elsewhere</a>
+    </div>
+    <div class="content">
+        <h2>One-Stop Cipher Shop</h2>
+
+        <!-- Cipher choice -->
+        <label>Cipher: </label>
+        <select name="cipher" id="cipherSelection" onchange=onCipherChange()>
+            <option value="atbash" selected>Atbash</option>
+            <!-- <option value="caesar">Caesar</option>
+            <option value="polybius">Polybius</option> -->
+        </select>
+
+        <div class="flex-container">
+            <div class="left">                
+                <!-- Plaintext -->
+                <textarea id="plaintext" class="scrollableTextbox" placeholder="Plaintext" ></textarea>
+                <!-- Submit -->
+                <button id="encrypt" class="notOK">Encrypt!</button>
+            </div>
+            <div class="right">
+                <!-- Ciphertext -->
+                <textarea id="ciphertext" class="scrollableTextbox" placeholder="Ciphertext" onchange=onChangeDecrypt()></textarea>
+                <!-- Submit -->
+                <button id="decrypt" class="notOK">Decrypt!</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="ciphers/cipher.js"></script>
+    <script src="ciphers/atbash.js"></script>
+    <script src="entry.js"></script>
+    
+</body>
+</html>
