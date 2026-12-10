@@ -33,22 +33,26 @@
     <div class="content">
         <h2>One-Stop Cipher Shop</h2>
 
-        <!-- Cipher choice -->
-        <label>Cipher: </label>
-        <select name="cipher" id="cipherSelection" onchange=onCipherChange()>
-            <option value="atbash" selected>Atbash</option>
-            <!-- <option value="caesar">Caesar</option>
-            <option value="polybius">Polybius</option> -->
-        </select>
+        <div class="flexbox-line">
+            <!-- Cipher choice -->
+            <label>Cipher: </label>
+            <select name="cipher" id="cipherSelection" onchange=onCipherChange()>
+                <option value="atbash" selected>Atbash</option>
+                <!-- <option value="caesar">Caesar</option>
+                <option value="polybius">Polybius</option> -->
+            </select>
+            <!-- Cipher config -->
+            <span id="cipherConfig"></span>
+        </div>
 
-        <div class="flex-container">
-            <div class="left">                
+        <div class="wrapper centred_elems">
+            <div class="left flex_item_fill">                
                 <!-- Plaintext -->
                 <textarea id="plaintext" class="scrollableTextbox" placeholder="Plaintext" ></textarea>
                 <!-- Submit -->
                 <button id="encrypt" class="notOK">Encrypt!</button>
             </div>
-            <div class="right">
+            <div class="right flex_item_fill">
                 <!-- Ciphertext -->
                 <textarea id="ciphertext" class="scrollableTextbox" placeholder="Ciphertext" onchange=onChangeDecrypt()></textarea>
                 <!-- Submit -->
