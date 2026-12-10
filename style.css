@@ -85,6 +85,14 @@ div.wrapper {
     display: flex;
 }
 
+div.centred_elems { 
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 20px;
+    align-items: center;
+}
+
 div.left {
     float: left;
     margin: 1em;
@@ -95,9 +103,23 @@ div.right {
     margin: 1em;
 }
 
+div.flex_item_fill {
+    flex-grow: 1;
+}
+
 div.bottom {
     float: inline-end;
     clear: both;
+}
+
+/********* ELEMS IN A ROW *********/
+div.flexbox_line {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: left;
+    gap: 20px;
+    align-items: start;
 }
 
 /********* INTERACTION *********/
