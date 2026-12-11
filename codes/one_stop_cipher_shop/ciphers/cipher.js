@@ -1,22 +1,24 @@
 class Cipher {
     
     /********* TO BE OVERRIDDEN *********/
+
+    /**
+     * Set up DOM elements required for cipher configuration.
+     */
+    static setup() {}
+
     /**
      * Encrypt the plaintext.
-     * @param {string} plaintext 
-     * @return ciphertext
      */
-    static encrypt(plaintext) {}
+    static encrypt() {}
 
     /**
      * Decrypt the ciphertext.
-     * @param {string} ciphertext 
-     * @return plaintext
      */
-    static decrypt(ciphertext) {}
+    static decrypt() {}
 
     /********* HELPERS *********/
-    
+
     /**
      * Check if the string is a single uppercase alphabetic character.
      * @param {string} ch 

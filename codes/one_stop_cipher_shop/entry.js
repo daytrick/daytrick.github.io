@@ -4,8 +4,8 @@
  * Mapping for cipher names to their implementation.
  */
 const registry = {
-    "atbash": Atbash
-    // "caesar": null,
+    "atbash": Atbash,
+    "caesar": Caesar
     // "polybius": null
 }
 
@@ -19,22 +19,18 @@ function onCipherChange() {
     let cipherName = document.getElementById("cipherSelection").value
     console.log("Cipher: " + cipherName)
 
-    // Get relevant fields
-    let plaintext = document.getElementById("plaintext")
-    let ciphertext = document.getElementById("ciphertext")
+    // Update DOM
+    let cipherConfig = document.getElementById("cipherConfig")
+    cipherConfig.innerHTML = ""
+    registry[cipherName].setup()
     
     // Update encrypt method
     let encryptButton = document.getElementById("encrypt")
-    encryptButton.onclick = () => {
-        let ciphered = registry[cipherName].encrypt(plaintext.value)
-        ciphertext.value = ciphered
-    }
+    encryptButton.onclick = registry[cipherName].encrypt
 
     // Update decrypt method
     let decryptButton = document.getElementById("decrypt")
-    decryptButton.onclick = () => {
-        plaintext.value = registry[cipherName].decrypt(ciphertext.value)
-    }
+    decryptButton.onclick = registry[cipherName].decrypt
 }
 
 function onload() {

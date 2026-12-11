@@ -35,12 +35,13 @@
 
         <div class="flexbox-line">
             <!-- Cipher choice -->
-            <label>Cipher: </label>
-            <select name="cipher" id="cipherSelection" onchange=onCipherChange()>
-                <option value="atbash" selected>Atbash</option>
-                <!-- <option value="caesar">Caesar</option>
-                <option value="polybius">Polybius</option> -->
-            </select>
+            <label>Cipher:
+                <select name="cipher" id="cipherSelection" onchange=onCipherChange()>
+                    <option value="atbash" selected>Atbash</option>
+                    <option value="caesar">Caesar</option>
+                    <!-- <option value="polybius">Polybius</option> -->
+                </select>
+            </label>
             <!-- Cipher config -->
             <span id="cipherConfig"></span>
         </div>
@@ -64,6 +65,7 @@
 
     <script src="ciphers/cipher.js"></script>
     <script src="ciphers/atbash.js"></script>
+    <script src="ciphers/caesar.js"></script>
     <script src="entry.js"></script>
     
 </body>
