@@ -1,11 +1,13 @@
 class Atbash extends Cipher {
 
+    /********* LOGIC *********/
+
     /**
      * Atbash encryption. Mirrors the alphabet.
      * @param {string} plaintext 
      * @returns ciphertext
      */
-    static encrypt(plaintext) {
+    static logicallyEncrypt(plaintext) {
         
         let ciphertext = ""
         
@@ -35,9 +37,33 @@ class Atbash extends Cipher {
      * @param {string} ciphertext 
      * @returns plaintext
      */
-    static decrypt(ciphertext) {
+    static logicallyDecrypt(ciphertext) {
         // Symmetric cipher
-        return this.encrypt(ciphertext)
+        return Atbash.logicallyEncrypt(ciphertext)
+    }
+
+    /********* DOM MANIPULATION *********/
+
+    static setup() {
+        // intentionally blank, no setup required
+    }
+
+    static encrypt() {
+        // Get plaintext
+        let plaintext = document.getElementById("plaintext")
+
+        // Encrypt and display
+        let ciphertext = document.getElementById("ciphertext")
+        ciphertext.value = Atbash.logicallyEncrypt(plaintext.value)
+    }
+
+    static decrypt() {
+        // Get ciphertext
+        let ciphertext = document.getElementById("ciphertext")
+
+        // Decrypt and display
+        let plaintext = document.getElementById("plaintext")
+        plaintext.value = Atbash.logicallyDecrypt(ciphertext.value)
     }
 
 }
