@@ -19,6 +19,10 @@ class Cipher {
 
     /********* HELPERS *********/
 
+    static isAlpha(ch) {
+        return /^[A-Za-z]$/.test(ch)
+    }
+
     /**
      * Check if the string is a single uppercase alphabetic character.
      * @param {string} ch 
