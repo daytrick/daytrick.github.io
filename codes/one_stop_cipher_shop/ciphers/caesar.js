@@ -6,7 +6,7 @@ class Caesar extends Cipher {
         let ciphertext = ""
 
         for (const c of plaintext) {
-            if (super.isUpperAlpha(c) || super.isLowerAlpha(c)) {
+            if (super.isAlpha(c)) {
                 let baseA = (super.isUpperAlpha(c) ? 'A' : 'a')
                 let index = c.charCodeAt(0) - baseA.charCodeAt(0)
                 let newC = ((index + shift) % 26) + baseA.charCodeAt(0)
