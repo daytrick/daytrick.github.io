@@ -5,8 +5,8 @@
  */
 const registry = {
     "atbash": Atbash,
-    "caesar": Caesar
-    // "polybius": null
+    "caesar": Caesar,
+    "polybius": Polybius,
 }
 
 /********* CIPHER SELECTION *********/
