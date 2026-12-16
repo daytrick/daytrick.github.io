@@ -37,4 +37,13 @@ class Cipher {
         return /^[a-z]$/.test(ch);
     }
 
+    /**
+     * Check if the string is a single whitespace character.
+     * @param {string} ch 
+     * @returns if is whitespace char
+     */
+    static isWhitespsace(ch) {
+        return /^[\s]$/.test(ch)
+    }
+
 }
