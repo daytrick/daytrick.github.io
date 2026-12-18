@@ -7,6 +7,7 @@ const registry = {
     "atbash": Atbash,
     "caesar": Caesar,
     "keyword": Keyword,
+    "playfair": Playfair,
     "polybius": Polybius,
 }
 
