@@ -9,6 +9,7 @@ const registry = {
     "keyword": Keyword,
     "playfair": Playfair,
     "polybius": Polybius,
+    "scytale": Scytale,
 }
 
 /********* CIPHER SELECTION *********/
