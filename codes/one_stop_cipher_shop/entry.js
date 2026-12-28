@@ -27,6 +27,7 @@ function onCipherChange() {
     let cipherConfig = document.getElementById("cipherConfig")
     cipherConfig.innerHTML = ""
     registry[cipherName].setup()
+    console.log("Updated DOM")
     
     // Update encrypt method
     let encryptButton = document.getElementById("encrypt")

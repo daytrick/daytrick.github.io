@@ -4,7 +4,6 @@ class Polybius extends Cipher {
 
     static logicallyEncrypt(plaintext) {
         plaintext = plaintext.toLowerCase()
-        console.log("encrypting " + plaintext)
 
         let ciphertext = ""
         for (const c of plaintext) {
@@ -55,8 +54,74 @@ class Polybius extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let desc = document.createElement("p");
+        desc.innerHTML = "Polybius represents the alphabet using coordinates on a 5x5 grid. To get the alphabet to fit, I and J are usually combined. Alternatively, Q is straight up omitted, but that is objectively worse.";
+        cipherInfo.appendChild(desc);
+        let table = document.createElement("table");
+        table.style.textAlign = "center";
+        table.innerHTML = `
+        <tr>
+            <th></th>
+            <th>1</th>
+            <th>2</th>
+            <th>3</th>
+            <th>4</th>
+            <th>5</th>
+        </tr>
+        <tr>
+            <th>1</th>
+            <td>A</td>
+            <td>B</td>
+            <td>C</td>
+            <td>D</td>
+            <td>E</td>
+        </tr>
+        <tr>
+            <th>2</th>
+            <td>F</td>
+            <td>G</td>
+            <td>H</td>
+            <td>I/J</td>
+            <td>K</td>
+        </tr>
+        <tr>
+            <th>3</th>
+            <td>L</td>
+            <td>M</td>
+            <td>N</td>
+            <td>O</td>
+            <td>P</td>
+        </tr>
+        <tr>
+            <th>4</th>
+            <td>Q</td>
+            <td>R</td>
+            <td>S</td>
+            <td>T</td>
+            <td>U</td>
+        </tr>
+        <tr>
+            <th>5</th>
+            <td>V</td>
+            <td>W</td>
+            <td>X</td>
+            <td>Y</td>
+            <td>Z</td>
+        </tr>
+        `;
+        cipherInfo.appendChild(table);
+    }
+
+
     static setup() {
-        // intentionally blank, no setup required
+        Polybius.showInfo();
     }
 
     static encrypt() {

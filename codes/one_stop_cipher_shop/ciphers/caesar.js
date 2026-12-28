@@ -26,7 +26,7 @@ class Caesar extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
-    static setup() {
+    static showConfig() {
         let cipherConfig = document.getElementById("cipherConfig")
 
         let span = document.createElement("span")
@@ -41,6 +41,26 @@ class Caesar extends Cipher {
         label.appendChild(input)
         span.appendChild(label)
         cipherConfig.appendChild(span)
+    }
+
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let p1 = document.createElement("p");
+        p1.innerHTML = "The Caesar cipher shifts the alphabet by a specified value. For example, a shift of two would mean A is written as C.";
+        cipherInfo.appendChild(p1);
+        let p2 = document.createElement("p");
+        p2.innerHTML = "It is also called a rotational cipher and can be denoted by ROT<number>, for example ROT13 for a shift of 13.";
+        cipherInfo.appendChild(p2);
+    }
+
+    static setup() {
+        Caesar.showConfig();
+        Caesar.showInfo();
     }
 
     static encrypt() {

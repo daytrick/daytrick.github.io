@@ -56,7 +56,7 @@ class Scytale extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
-    static setup() {
+    static showConfig() {
         let cipherConfig = document.getElementById("cipherConfig")
 
         let span = document.createElement("span")
@@ -70,6 +70,23 @@ class Scytale extends Cipher {
         label.appendChild(input)
         span.appendChild(label)
         cipherConfig.appendChild(span)
+    }
+
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let desc = document.createElement("p");
+        desc.innerHTML = "Scytale is a physical cipher where a long strip of material is wound around a stick, and the message is written down the strip so that it is scrambled when the strip is unwound. A stick of the same diameter is needed to read the message.";
+        cipherInfo.appendChild(desc);
+    }
+
+    static setup() {
+        Scytale.showConfig();
+        Scytale.showInfo();
     }
 
     static encrypt() {

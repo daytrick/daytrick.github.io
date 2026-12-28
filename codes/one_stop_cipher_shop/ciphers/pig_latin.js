@@ -13,7 +13,6 @@ class PigLatin extends Cipher {
                 }
                 // Case 2: starts with consonants
                 else {
-                    console.log("Case 2: '" + token[0] + "'");
                     let splitAtVowels = token.split(/([aeiou]+)/);
                     let head = splitAtVowels.shift() + "ay";
                     let tail = splitAtVowels.join("");
@@ -49,8 +48,29 @@ class PigLatin extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let desc = document.createElement("p");
+        desc.innerHTML = "Pig Latin adds a suffix to the end of every word, depending on whether the word starts with a vowel or a consonant.";
+        cipherInfo.appendChild(desc);
+
+        let ol = document.createElement("ol");
+        let li1 = document.createElement("li");
+        li1.innerHTML = "If begins with a vowel: add -way to the end of the word.";
+        ol.appendChild(li1);
+        let li2 = document.createElement("li");
+        li2.innerHTML = "If begins with a consonant: take the first group of consonants, append it to the rest of the word, and suffix with -ay.";
+        ol.appendChild(li2);
+        cipherInfo.appendChild(ol);
+    }
+
     static setup() {
-        // intentionally blank, no setup required
+        PigLatin.showInfo();
     }
 
     static encrypt() {
