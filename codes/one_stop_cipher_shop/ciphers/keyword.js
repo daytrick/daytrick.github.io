@@ -50,7 +50,7 @@ class Keyword extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
-    static setup() {
+    static showConfig() {
         let cipherConfig = document.getElementById("cipherConfig")
     
         let span = document.createElement("span")
@@ -64,6 +64,23 @@ class Keyword extends Cipher {
         label.appendChild(input)
         span.appendChild(label)
         cipherConfig.appendChild(span)
+    }
+
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let p1 = document.createElement("p");
+        p1.innerHTML = "The keyword cipher reorders the alphabet so that the letters in the keyword are at the start of the alphabet (without repeats).";
+        cipherInfo.appendChild(p1);
+    }
+
+    static setup() {
+        Keyword.showConfig();
+        Keyword.showInfo();
     }
 
     static encrypt() {

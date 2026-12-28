@@ -121,7 +121,7 @@ class Playfair extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
-    static setup() {
+    static showConfig() {
         let cipherConfig = document.getElementById("cipherConfig")
     
         let span = document.createElement("span")
@@ -134,8 +134,39 @@ class Playfair extends Cipher {
 
         label.appendChild(input)
         span.appendChild(label)
-        cipherConfig.appendChild(span)
-        console.log("setup!")
+        cipherConfig.appendChild(span)        
+    }
+
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let desc = document.createElement("p");
+        desc.innerHTML = "Playfair extends the Polybius square by encoding digraphs based on geometric rules.";
+        cipherInfo.appendChild(desc);
+
+        let ol = document.createElement("ol");
+        let li1 = document.createElement("li");
+        li1.innerHTML = "If letters in digraph are the same: insert X between them (increasing the message length), and encode the new digraph.";
+        ol.appendChild(li1);
+        let li2 = document.createElement("li");
+        li2.innerHTML = "If letters in digraph are in same row: use the letters to the <em>right</em>.";
+        ol.appendChild(li2);
+        let li3 = document.createElement("li");
+        li3.innerHTML = "If letters in digraph are in same column: use the letters <em>below</em>.";
+        ol.appendChild(li3);
+        let li4 = document.createElement("li");
+        li4.innerHTML = "Otherwise: the letters in the digraph define a rectangle; encode each letter as the other corner of the rectangle on the same row as itself.";
+        ol.appendChild(li4);
+        cipherInfo.appendChild(ol);
+    }
+
+    static setup() {
+        Playfair.showConfig();
+        Playfair.showInfo();
     }
 
     static encrypt() {

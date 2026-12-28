@@ -44,8 +44,20 @@ class Atbash extends Cipher {
 
     /********* DOM MANIPULATION *********/
 
+    static showInfo() {
+        let cipherInfo = document.getElementById("cipherInfo");
+
+        // Clear
+        cipherInfo.innerHTML = "";
+        
+        // Populate
+        let desc = document.createElement("p");
+        desc.innerHTML = "Atbash mirrors the alphabet so that A becomes Z, Z becomes A, B becomes Y, and so on.";
+        cipherInfo.appendChild(desc);
+    }
+
     static setup() {
-        // intentionally blank, no setup required
+        Atbash.showInfo();
     }
 
     static encrypt() {
